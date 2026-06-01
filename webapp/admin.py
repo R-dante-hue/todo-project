@@ -1,9 +1,15 @@
 from django.contrib import admin
-from .models import Task
+from .models import Category, Product
 
-@admin.register(Task)
-class TaskAdmin(admin.ModelAdmin):
-    list_display = ['description', 'status', 'due_date', 'created_at']
-    list_filter = ['status']
-    search_fields = ['description', 'detailed_description']
-    fields = ['description', 'detailed_description', 'status', 'due_date']
+
+@admin.register(Category)
+class CategoryAdmin(admin.ModelAdmin):
+    list_display = ['title', 'description']
+    search_fields = ['title']
+
+
+@admin.register(Product)
+class ProductAdmin(admin.ModelAdmin):
+    list_display = ['title', 'category', 'price', 'created_at']
+    list_filter = ['category']
+    search_fields = ['title', 'description']

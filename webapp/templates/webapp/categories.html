@@ -1,0 +1,22 @@
+{% extends 'webapp/base.html' %}
+{% block content %}
+<h1>Categories</h1>
+<div class="row">
+    {% for category in categories %}
+    <div class="col-md-4 mb-3">
+        <div class="card">
+            <div class="card-body">
+                <h5>{{ category.title }}</h5>
+                <a href="{% url 'category_edit' category.pk %}" class="btn btn-warning btn-sm">Edit</a>
+                <form method="post" action="{% url 'category_delete' category.pk %}" style="display: inline;">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <p>No categories yet.</p>
+    {% endfor %}
+</div>
+{% endblock %}
