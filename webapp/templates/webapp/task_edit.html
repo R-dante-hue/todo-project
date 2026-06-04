@@ -1,0 +1,11 @@
+{% extends 'webapp/base.html' %}
+
+{% block title %}Редактировать задачу{% endblock %}
+
+{% block content %}
+<h1 class="mb-4">Редактировать задачу</h1>
+
+<form method="post">
+    {% include 'webapp/partial/task_form.html' with button_text='✓ Обновить' %}
+</form>
+{% endblock %}
